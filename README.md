@@ -2,6 +2,8 @@
 
 Upload a resume PDF and ask questions about it. Answers come only from the resume. No login and no database.
 
+**Try it live:** https://ask-my-resume-sahil.vercel.app
+
 ![Home page](docs/home.png)
 
 ![Matching a resume with a job](docs/match.png)
