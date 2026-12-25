@@ -7,7 +7,7 @@ const examples = [
   {
     label: "AWS",
     question: "Do they know AWS?",
-    answer: "Yes. CredoVerify uses EC2 for hosting, S3 for files, and SNS with Lambda for notifications and emails.",
+    answer: "Yes. The Sample Project is hosted on AWS EC2, and its files are stored in S3.",
   },
   {
     label: "Python",
@@ -15,9 +15,9 @@ const examples = [
     answer: "The resume doesn’t mention this. It lists JavaScript and TypeScript.",
   },
   {
-    label: "Results",
-    question: "Any results with numbers?",
-    answer: "Yes. CredoVerify is used by 3,000+ agencies and has processed 45,000+ loan applications.",
+    label: "Projects",
+    question: "What have they built?",
+    answer: "Sample Project, a task management app for small teams, built with React.js, Node.js and MongoDB.",
   },
 ];
 
@@ -37,9 +37,9 @@ export function Preview() {
           <p className="mt-5 border-b border-line pb-1 font-bold text-brand">Skills</p>
           <p className="mt-2">JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, AWS, Git</p>
           <p className="mt-5 border-b border-line pb-1 font-bold text-brand">Projects</p>
-          <p className="mt-2 font-semibold text-ink">CredoVerify</p>
-          <p>Loan verification platform used by 3,000+ agencies.</p>
-          <p>45,000+ loan applications processed so far.</p>
+          <p className="mt-2 font-semibold text-ink">Sample Project</p>
+          <p>Task management app for small teams.</p>
+          <p>Built with React.js, Node.js and MongoDB.</p>
           <p>Hosted on AWS EC2, with files stored in S3.</p>
         </div>
 
