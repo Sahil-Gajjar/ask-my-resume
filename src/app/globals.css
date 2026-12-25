@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-instrument), sans-serif;
+}
+@theme {
+  --color-page: #f8eff3;
+  --color-ink: #2a0f20;
+  --color-muted: #6f5364;
+  --color-line: #e6d3dc;
+  --color-brand: #96275f;
+  --color-brand-dark: #6f1a45;
+  --color-deep: #551239;
+  --color-mist: #ecc9da;
+  --color-tint: #f8e3ec;
+  --color-peach: #ffb08f;
+  --color-peach-light: #ffc6ae;
+  --color-ok: #1c7a4a;
+  --color-danger: #a32d1f;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-answer: answer 0.35s ease-out both;
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 36px; }
+  }
+  @keyframes answer {
+    from { opacity: 0; translate: 0 8px; }
+  }
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--color-peach);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfa9bb transparent;
+}
