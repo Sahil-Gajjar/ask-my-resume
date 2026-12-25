@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 // Fixed example answers about the sample resume, so the demo uses no AI quota.
 const examples = [
@@ -27,24 +27,54 @@ export function Preview() {
 
   return (
     <section aria-label="Example with Sahil Gajjar’s resume" className="mx-auto w-full max-w-xl">
-      <div className="relative pb-44 sm:pb-36">
+      <div className="relative pb-48 sm:pb-36">
         <div
           aria-hidden
-          className="w-[88%] animate-rise rounded-lg bg-white px-6 pt-7 pb-28 text-[0.8rem] leading-relaxed text-muted shadow-[0_30px_80px_-20px_rgb(30_4_20/0.6)] sm:px-9 sm:pt-9 sm:pb-36 sm:text-sm"
+          className="w-[94%] animate-rise rounded-lg bg-white px-6 pt-6 pb-24 text-[0.8rem] leading-normal text-muted shadow-[0_30px_80px_-20px_rgb(30_4_20/0.6)] sm:px-8"
         >
-          <p className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Sahil Gajjar</p>
-          <p>Full Stack Developer, Gujarat</p>
-          <p className="mt-5 border-b border-line pb-1 font-bold text-brand">Skills</p>
-          <p className="mt-2">JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, AWS, Git</p>
-          <p className="mt-5 border-b border-line pb-1 font-bold text-brand">Projects</p>
-          <p className="mt-2 font-semibold text-ink">Sample Project</p>
-          <p>Task management app for small teams.</p>
-          <p>Built with React.js, Node.js and MongoDB.</p>
-          <p>Hosted on AWS EC2, with files stored in S3.</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <p className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Sahil Gajjar</p>
+            <p className="font-semibold text-brand">Full Stack Developer, Gujarat</p>
+          </div>
+          <p className="mt-1.5">
+            Full Stack Developer with 2+ years of experience building web applications with MongoDB, Express.js, React.js
+            and Node.js.
+          </p>
+
+          <div className="mt-3 grid gap-x-7 gap-y-3 sm:grid-cols-[1.55fr_1fr]">
+            <div className="space-y-3">
+              <Section title="Experience">
+                <p className="font-semibold text-ink">WebOsmotic Private Limited</p>
+                <p>MERN Stack, Nov 2024 – Present</p>
+                <p>Builds full-stack web apps and REST APIs, and handles AWS deployments.</p>
+                <p className="mt-1.5">
+                  <span className="font-semibold text-ink">SetBlue</span>, Internship, Jul – Aug 2024
+                </p>
+              </Section>
+              <Section title="Projects">
+                <p className="font-semibold text-ink">Sample Project</p>
+                <p>Task management app for small teams, built with React.js, Node.js and MongoDB.</p>
+                <p>Hosted on AWS EC2, with files stored in S3.</p>
+              </Section>
+            </div>
+            <div className="space-y-3">
+              <Section title="Skills">
+                <p>JavaScript, TypeScript</p>
+                <p>React.js, Next.js, Redux Toolkit, Tailwind CSS</p>
+                <p>Node.js, Express.js, REST APIs, JWT</p>
+                <p>MongoDB, PostgreSQL</p>
+                <p>AWS, Git, Postman</p>
+              </Section>
+              <Section title="Education">
+                <p className="font-semibold text-ink">B.E. Computer Engineering</p>
+                <p>2021 – 2025, CGPA 8.33</p>
+              </Section>
+            </div>
+          </div>
         </div>
 
-        <div className="absolute right-0 bottom-0 w-[86%] animate-rise rounded-2xl bg-page p-4 text-ink shadow-[0_30px_70px_-15px_rgb(30_4_20/0.65)] [animation-delay:180ms] sm:w-[78%] sm:p-5">
-          <div aria-live="polite" className="min-h-44 sm:min-h-40">
+        <div className="absolute right-0 bottom-0 w-[86%] animate-rise rounded-2xl bg-page p-4 text-ink shadow-[0_30px_70px_-15px_rgb(30_4_20/0.65)] [animation-delay:180ms] sm:w-[84%] sm:p-5">
+          <div aria-live="polite" className="min-h-46 sm:min-h-33">
             <div key={current} className="animate-answer">
               <p className="ml-auto w-fit rounded-2xl rounded-br-md bg-brand px-4 py-2.5 font-medium text-white">{question}</p>
               <p className="mt-3 rounded-2xl rounded-bl-md bg-white px-4 py-3 leading-relaxed">{answer}</p>
@@ -66,5 +96,14 @@ export function Preview() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="mb-1 border-b border-line pb-1 font-bold text-brand">{title}</p>
+      {children}
+    </div>
   );
 }
