@@ -7,7 +7,7 @@ const examples = [
   {
     label: "AWS",
     question: "Do they know AWS?",
-    answer: "Yes. The Sample Project is hosted on AWS EC2, and its files are stored in S3.",
+    answer: "Yes. At WebOsmotic they handle production deployments on AWS EC2, and set up notifications with Lambda and SNS.",
   },
   {
     label: "Python",
@@ -17,7 +17,7 @@ const examples = [
   {
     label: "Projects",
     question: "What have they built?",
-    answer: "Sample Project, a task management app for small teams, built with React.js, Node.js and MongoDB.",
+    answer: "Ask My Resume, an open-source app that answers questions about a resume PDF. It is built with Next.js, TypeScript and the Gemini API.",
   },
 ];
 
@@ -52,9 +52,9 @@ export function Preview() {
                 </p>
               </Section>
               <Section title="Projects">
-                <p className="font-semibold text-ink">Sample Project</p>
-                <p>Task management app for small teams, built with React.js, Node.js and MongoDB.</p>
-                <p>Hosted on AWS EC2, with files stored in S3.</p>
+                <p className="font-semibold text-ink">Ask My Resume</p>
+                <p>Answers questions about a resume PDF and matches it with a job, showing proof.</p>
+                <p>Built with Next.js, TypeScript and the Gemini API.</p>
               </Section>
             </div>
             <div className="space-y-3">

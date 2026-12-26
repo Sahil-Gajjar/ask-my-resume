@@ -37,7 +37,7 @@ To deploy, import the repository into Vercel and add `GEMINI_API_KEY` in the pro
 1. `/api/parse` reads the PDF in memory and returns its text to the browser.
 2. The browser sends that text with each question to `/api/chat`.
 3. The server adds the rules and the secret key, then streams Gemini's answer back.
-4. `/api/match` compares the resume with a job. It shows a match only if the proof is really in the resume.
+4. `/api/match` compares the resume with a job. It lists each requirement separately, and shows a match only if the quoted proof is really in the resume and supports it.
 5. If a model is at its free limit or busy, the server tries the next one in `GEMINI_MODELS`.
 
 A resume is short enough to send in full, so there is no vector database.

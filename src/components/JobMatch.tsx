@@ -50,9 +50,6 @@ export function JobMatch({ resume }: { resume: Resume }) {
 
   if (result) {
     const total = result.matched.length + result.missing.length;
-    // Skills proven by the same line share one entry.
-    const proofs = new Map<string, string[]>();
-    for (const { requirement, proof } of result.matched) proofs.set(proof, [...(proofs.get(proof) ?? []), requirement]);
     return (
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
         <h2 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight text-balance outline-none">
@@ -64,11 +61,11 @@ export function JobMatch({ resume }: { resume: Resume }) {
           <section className="mt-7">
             <h3 className="text-lg font-bold">In the resume</h3>
             <ul className="mt-2 divide-y divide-line border-y border-line">
-              {[...proofs].map(([proof, requirements]) => (
-                <li key={proof} className="flex gap-3 py-3.5">
+              {result.matched.map(({ requirement, proof }, index) => (
+                <li key={index} className="flex gap-3 py-3.5">
                   <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-ok" />
                   <div className="min-w-0 [overflow-wrap:anywhere]">
-                    <p className="font-bold">{requirements.join(", ")}</p>
+                    <p className="font-bold">{requirement}</p>
                     <blockquote className="mt-0.5 text-muted">“{proof}”</blockquote>
                   </div>
                 </li>

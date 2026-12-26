@@ -52,10 +52,12 @@ export async function startAnswer(apiKey: string, request: Omit<GenerateContentP
 export function aiFailure(error: unknown, request: Request) {
   const fail = (message: string, status: number) => Response.json({ error: message }, { status });
   if (request.signal.aborted) return new Response(null, { status: 499 });
-  if (error instanceof NoModelAvailable) {
-    return error.reason === "busy"
-      ? fail("Gemini is busy right now. Please try again in a moment.", 503)
-      : fail("The free AI limit has been reached. Wait a minute and try again. If it still doesn't work, please come back tomorrow.", 429);
+  if (error instanceof NoModelAvailable && error.reason === "busy") {
+    return fail("Gemini is busy right now. Please try again in a moment.", 503);
+  }
+  // The limit can also be reached partway through a reply.
+  if (error instanceof NoModelAvailable || (error instanceof ApiError && error.status === 429)) {
+    return fail("The free AI limit has been reached. Please try again later.", 429);
   }
   // Never log the resume, question or job description.
   console.error("Gemini request failed:", error instanceof ApiError ? error.status : error instanceof Error ? error.name : "unknown");

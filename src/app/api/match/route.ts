@@ -1,6 +1,7 @@
 import { ThinkingLevel, Type } from "@google/genai";
+import { checkMatch } from "@/lib/check-match";
 import { aiFailure, startAnswer } from "@/lib/gemini";
-import { MAX_JOB_CHARS, MAX_RESUME_CHARS, MIN_JOB_CHARS, type JobMatch } from "@/lib/limits";
+import { MAX_JOB_CHARS, MAX_RESUME_CHARS, MIN_JOB_CHARS } from "@/lib/limits";
 import { isRateLimited } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
@@ -9,10 +10,11 @@ const fail = (error: string, status: number) => Response.json({ error }, { statu
 
 const rules = () => `You compare one resume with one job description.
 
-List the skills, tools, experience and qualifications the job asks for, most important first, up to 20. For each one:
-- requirement: a short name, such as "React.js" or "3+ years of experience". Give each skill its own entry.
+List the skills, tools, experience and qualifications the job asks for, most important first, up to 30. For each one:
+- requirement: a short name, such as "React.js" or "3+ years of experience". One skill per entry, never a group: write "AWS (EC2, S3)" as "AWS EC2" and "AWS S3". Include skills named inside duties: "You will design REST APIs" asks for "REST APIs". Only when the job accepts any one of several, keep them together with "or", such as "PostgreSQL or MySQL".
+- kind: "tool" for a named language, framework, product or technology. "years" for an amount of experience. "other" for everything else, such as a degree or a duty.
 - inResume: true only if the resume clearly shows it. A related skill is not the same skill: JavaScript is not Java, and AWS EC2 is not Docker.
-- quote: when inResume is true, copy one line or sentence from the resume that proves it, word for word. Prefer a line showing the skill in use over a skills list. When inResume is false, leave it empty.
+- quote: when inResume is true, copy one line or sentence from the resume that proves it, word for word. The quote must prove this exact requirement: for a tool it must contain the tool's name, and for years it must show enough of them in that kind of work. Prefer a line showing the skill in use over a skills list. If no line proves it, set inResume to false. When inResume is false, leave it empty.
 
 Skip company benefits, salary, location and general phrases such as "team player". Don't score the candidate or say whether to hire them.
 If the job text isn't a job description, return an empty list.
@@ -26,36 +28,13 @@ const schema = {
     type: Type.OBJECT,
     properties: {
       requirement: { type: Type.STRING },
+      kind: { type: Type.STRING, enum: ["tool", "years", "other"] },
       inResume: { type: Type.BOOLEAN },
       quote: { type: Type.STRING },
     },
-    required: ["requirement", "inResume", "quote"],
+    required: ["requirement", "kind", "inResume", "quote"],
   },
 };
-
-const simplify = (text: string) => text.toLowerCase().replace(/[\s•]+/g, " ").trim();
-
-/** Splits the AI's list in two, keeping a match only if its proof is really in the resume. */
-function checkProof(items: unknown, resume: string): JobMatch {
-  if (!Array.isArray(items)) throw new Error("Unexpected reply format");
-  const lines = resume.split("\n").map((line) => line.replace(/^[\s•]+/, "").trim());
-  const whole = simplify(resume);
-  const result: JobMatch = { matched: [], missing: [] };
-
-  for (const { requirement, inResume, quote } of items) {
-    if (typeof requirement !== "string" || !requirement.trim()) continue;
-    const wanted = simplify(typeof quote === "string" ? quote : "");
-    const proof = !inResume
-      ? undefined
-      : wanted && whole.includes(wanted)
-        ? quote.replace(/[\s•]+/g, " ").trim()
-        : // The quote was changed or invented, so look for the skill itself.
-          lines.find((line) => ` ${simplify(line)} `.replace(/[,;:()|]/g, " ").includes(` ${simplify(requirement)} `));
-    if (proof) result.matched.push({ requirement, proof });
-    else result.missing.push(requirement);
-  }
-  return result;
-}
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -87,7 +66,7 @@ export async function POST(request: Request) {
     });
     let reply = "";
     for (let part = first; !part.done; part = await stream.next()) reply += part.value.text ?? "";
-    return Response.json(checkProof(JSON.parse(reply), resume), { headers: { "Cache-Control": "no-store" } });
+    return Response.json(checkMatch(JSON.parse(reply), resume), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return aiFailure(error, request);
   }
